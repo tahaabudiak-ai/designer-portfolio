@@ -19,11 +19,12 @@ const Portfolio = () => {
   const projects = [
     {
       id: 1,
-      title: 'Neon Heights Rebrand',
+      title: 'Visual Identity',
       category: 'branding',
       categoryLabel: t('services.branding'),
       image: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=1000&auto=format&fit=crop',
-      desc: 'Complete brand identity redesign for a luxury real estate agency, focusing on modern typography and dark elegant hues.'
+      video: '/videos/visual-identity.mp4',
+      desc: 'A premium visual identity presentation featuring branding elements, layout applications, and polished motion showcase.'
     },
     {
       id: 2,
@@ -67,9 +68,10 @@ const Portfolio = () => {
     }
   ];
 
-  const filteredProjects = filter === 'all' 
-    ? projects 
-    : projects.filter(p => p.category === filter);
+  const filteredProjects =
+    filter === 'all'
+      ? projects
+      : projects.filter((p) => p.category === filter);
 
   return (
     <SectionWrapper id="portfolio">
@@ -83,17 +85,16 @@ const Portfolio = () => {
               {t('portfolio.subtitle')}
             </h3>
           </div>
-          
+
           <div className="flex flex-wrap gap-3">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setFilter(cat.id)}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  filter === cat.id 
-                  ? 'bg-accent-blue text-white' 
-                  : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
-                }`}
+                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${filter === cat.id
+                    ? 'bg-accent-blue text-white'
+                    : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
+                  }`}
               >
                 {cat.label}
               </button>
@@ -116,9 +117,9 @@ const Portfolio = () => {
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <div className="absolute inset-0 bg-primary-dark/40 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
+                  <img
+                    src={project.image}
+                    alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-primary-dark/90 to-transparent z-20 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
@@ -141,7 +142,6 @@ const Portfolio = () => {
         </motion.div>
       </div>
 
-      {/* Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -156,30 +156,48 @@ const Portfolio = () => {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 50, opacity: 0 }}
               className="bg-surface-dark border border-white/10 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
-              onClick={e => e.stopPropagation()}
+              onClick={(e) => e.stopPropagation()}
             >
               <div className="relative">
-                <button 
+                <button
                   onClick={() => setSelectedProject(null)}
                   className="absolute top-4 right-4 z-10 w-10 h-10 bg-primary-dark/50 hover:bg-accent-purple text-white rounded-full flex items-center justify-center transition-colors backdrop-blur-md"
                 >
                   <X size={20} />
                 </button>
-                <img 
-                  src={selectedProject.image} 
-                  alt={selectedProject.title} 
-                  className="w-full aspect-video object-cover"
-                />
+
+                {selectedProject.video ? (
+                  <video
+                    controls
+                    playsInline
+                    className="w-full aspect-video object-cover bg-black"
+                  >
+                    <source src={selectedProject.video} type="video/mp4" />
+                    متصفحك لا يدعم تشغيل الفيديو.
+                  </video>
+                ) : (
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    className="w-full aspect-video object-cover"
+                  />
+                )}
               </div>
+
               <div className="p-8 md:p-12">
                 <span className="text-accent-cyan text-sm font-bold uppercase tracking-wider mb-2 block">
                   {selectedProject.categoryLabel}
                 </span>
-                <h3 className="text-3xl md:text-4xl font-bold mb-6">{selectedProject.title}</h3>
+                <h3 className="text-3xl md:text-4xl font-bold mb-6">
+                  {selectedProject.title}
+                </h3>
                 <p className="text-slate-300 leading-relaxed text-lg mb-8">
                   {selectedProject.desc}
                 </p>
-                <button className="btn-primary" onClick={() => setSelectedProject(null)}>
+                <button
+                  className="btn-primary"
+                  onClick={() => setSelectedProject(null)}
+                >
                   {t('portfolio.view_project')}
                 </button>
               </div>
