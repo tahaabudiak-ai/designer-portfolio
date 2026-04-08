@@ -13,6 +13,7 @@ const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -35,6 +36,7 @@ const Navbar = () => {
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
+
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -42,13 +44,18 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={clsx(
-      'fixed top-0 w-full z-50 transition-all duration-300',
-      isScrolled ? 'glass-nav py-4 shadow-lg' : 'bg-transparent py-6'
-    )}>
+    <nav
+      className={clsx(
+        'fixed top-0 w-full z-50 transition-all duration-300',
+        isScrolled ? 'glass-nav py-4 shadow-lg' : 'bg-transparent py-6'
+      )}
+    >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <a href="#" className="text-2xl font-bold tracking-tighter">
-          DES<span className="text-accent-cyan">IGN</span>
+        <a
+          href="#"
+          className="text-2xl md:text-3xl font-extrabold tracking-tight text-white"
+        >
+          TAHA <span className="text-accent-cyan">ABUDIAK</span>
         </a>
 
         {/* Desktop Nav */}
@@ -58,12 +65,12 @@ const Navbar = () => {
               key={link.name}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="text-sm font-medium text-slate-300 hover:text-white hover:text-accent-cyan transition-colors"
+              className="text-sm font-medium text-slate-300 hover:text-accent-cyan transition-colors"
             >
               {link.name}
             </a>
           ))}
-          
+
           <button
             onClick={toggleLanguage}
             className="flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-accent-cyan transition-colors"
@@ -72,13 +79,17 @@ const Navbar = () => {
             {t('nav.lang_switch')}
           </button>
 
-          <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="btn-primary py-2 px-6 text-sm">
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, '#contact')}
+            className="btn-primary py-2 px-6 text-sm"
+          >
             {t('nav.contact')}
           </a>
         </div>
 
         {/* Mobile Toggle */}
-        <button 
+        <button
           className="md:hidden text-white"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
@@ -89,7 +100,7 @@ const Navbar = () => {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -105,14 +116,23 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
+
             <button
-              onClick={() => { toggleLanguage(); setIsMobileMenuOpen(false); }}
+              onClick={() => {
+                toggleLanguage();
+                setIsMobileMenuOpen(false);
+              }}
               className="flex items-center gap-2 text-lg font-medium text-slate-300 hover:text-accent-cyan transition-colors"
             >
               <Globe size={20} />
               {t('nav.lang_switch')}
             </button>
-            <a href="#contact" onClick={(e) => handleNavClick(e, '#contact')} className="btn-primary py-3 px-8 mt-4 w-[80%] text-center">
+
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, '#contact')}
+              className="btn-primary py-3 px-8 mt-4 w-[80%] text-center"
+            >
               {t('nav.contact')}
             </a>
           </motion.div>
