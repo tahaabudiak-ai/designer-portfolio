@@ -1,0 +1,72 @@
+{
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "why_me": "Why Me",
+    "testimonials": "Testimonials",
+    "contact": "Contact",
+    "lang_switch": "العربية"
+  },
+  "hero": {
+    "title": "Elevating Brands Through",
+    "title_highlight": "Creative Vision",
+    "subtitle": "I craft premium visual identities, digital experiences, and impactful designs that convert audiences into loyal clients.",
+    "cta_primary": "View My Work",
+    "cta_secondary": "Get in Touch"
+  },
+  "about": {
+    "title": "Behind the Canvas",
+    "subtitle": "Where Creativity Meets Strategy",
+    "description": "I am a passionate Graphic Designer specializing in brand identity, digital visuals, and campaign design. My approach bridges the gap between aesthetic brilliance and strategic purpose. I don't just create visuals; I engineer experiences that resonate with target audiences and elevate brand positioning.",
+    "stats_years": "Years Experience",
+    "stats_projects": "Projects Delivered",
+    "stats_clients": "Happy Clients"
+  },
+  "services": {
+    "title": "My Expertise",
+    "subtitle": "Premium Design Solutions",
+    "branding": "Brand Identity",
+    "branding_desc": "Logos, typography, color palettes, and comprehensive guidelines that define your unique brand DNA.",
+    "social": "Social Media Design",
+    "social_desc": "High-impact social content, templates, and campaign visuals that drive engagement and growth.",
+    "campaigns": "Ad Campaigns",
+    "campaigns_desc": "Data-driven visual assets for digital marketing that maximize click-through rates and ROI.",
+    "motion": "Motion Graphics",
+    "motion_desc": "Dynamic animations and visual elements that bring static concepts to life with fluid motion."
+  },
+  "portfolio": {
+    "title": "Featured Work",
+    "subtitle": "A Glimpse into My Creative World",
+    "all": "All Work",
+    "view_project": "View Details"
+  },
+  "why": {
+    "title": "Why Choose Me",
+    "subtitle": "The Value I Bring to Your Brand",
+    "strategic": "Strategic Approach",
+    "strategic_desc": "Every design decision is rooted in deep understanding of your business goals and audience psychology.",
+    "premium": "Premium Quality",
+    "premium_desc": "Meticulous attention to detail ensuring pixel-perfect execution across all deliverables.",
+    "agile": "Agile Process",
+    "agile_desc": "Seamless communication and transparent workflow from initial concept to final delivery."
+  },
+  "testimonials": {
+    "title": "Client Success",
+    "subtitle": "What People Are Saying"
+  },
+  "contact": {
+    "title": "Let's Collaborate",
+    "subtitle": "Ready to Transform Your Brand?",
+    "name": "Your Name",
+    "email": "Email Address",
+    "message": "Project Details",
+    "send": "Send Message",
+    "whatsapp": "Chat on WhatsApp",
+    "social": "Connect With Me"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "design_by": "Designed & Built with passion."
+  }
+}

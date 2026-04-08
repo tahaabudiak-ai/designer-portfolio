@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-primary-dark text-slate-200 overflow-x-hidden selection:bg-accent-cyan selection:text-primary-dark;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-primary-dark;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-hover rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-blue;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-dark/60 backdrop-blur-md border border-white/5 rounded-2xl;
+  }
+  
+  .glass-nav {
+    @apply bg-primary-dark/80 backdrop-blur-lg border-b border-white/5;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple;
+  }
+  
+  .btn-primary {
+    @apply relative overflow-hidden bg-accent-blue hover:bg-accent-blue/90 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(17,77,255,0.4)] hover:shadow-[0_0_30px_rgba(17,77,255,0.6)] transform hover:-translate-y-1;
+  }
+  
+  .btn-secondary {
+    @apply relative overflow-hidden bg-transparent border border-white/20 hover:border-accent-cyan hover:text-accent-cyan text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:-translate-y-1;
+  }
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
